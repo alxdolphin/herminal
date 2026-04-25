@@ -11,8 +11,6 @@
 
 #include "MediaResourceSupport.h"
 
-#include <LibraryResources.h>
-
 using namespace Microsoft::Terminal::Settings::Model;
 using namespace winrt::Microsoft::Terminal::Settings::Model::implementation;
 using namespace winrt::Windows::UI::Xaml;
@@ -313,6 +311,10 @@ Json::Value GlobalAppSettings::ToJson()
     if (_TextMeasurement == Control::TextMeasurement::Graphemes)
     {
         _TextMeasurement.reset();
+    }
+    if (_AmbiguousWidth == Control::AmbiguousWidth::Narrow)
+    {
+        _AmbiguousWidth.reset();
     }
     if (_DefaultInputScope == Control::DefaultInputScope::Default)
     {
